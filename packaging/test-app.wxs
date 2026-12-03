@@ -1,0 +1,19 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Craft Hub Test App" Manufacturer="Bluetwinklez" Version="$(var.Version)"
+           UpgradeCode="E8E7E334-D5EE-40F7-98D3-0438B81E53C7" Scope="perUserOrMachine" Language="1033">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Craft Hub Test App is installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Craft Hub Test App">
+        <Component Id="App" Guid="9CE08709-AEE9-466F-A299-6EA7C2BCAAA1">
+          <File Id="TestApp" Source="$(var.Exe)" KeyPath="yes" />
+          <RegistryValue Root="HKMU" Key="Software\Craft Hub Test App"
+                         Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" />
+          <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\craft-hub-test-app.exe"
+                         Type="string" Value="[#TestApp]" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main"><ComponentRef Id="App" /></Feature>
+  </Package>
+</Wix>
