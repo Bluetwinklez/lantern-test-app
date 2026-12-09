@@ -1,4 +1,4 @@
-# Craft Hub Test App
+# Lantern Test App
 
 Windows x64 pilot program for the test catalog. It opens a window showing its name and version.
 
