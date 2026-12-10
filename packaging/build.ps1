@@ -7,9 +7,9 @@ try {
     if ($LASTEXITCODE -or $version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid package version.' }
     cargo build --release --locked --target x86_64-pc-windows-msvc
     if ($LASTEXITCODE) { throw 'Build failed.' }
-    $exe = (Resolve-Path "target/x86_64-pc-windows-msvc/release/craft-hub-test-app.exe").Path
+    $exe = (Resolve-Path "target/x86_64-pc-windows-msvc/release/lantern-test-app.exe").Path
     New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
-    $name = "craft-hub-test-app-$version-windows-x64.msi"
+    $name = "lantern-test-app-$version-windows-x64.msi"
     $msi = Join-Path (Resolve-Path $OutputDirectory).Path $name
     wix build (Join-Path $PSScriptRoot 'test-app.wxs') -arch x64 -d "Version=$version" -d "Exe=$exe" -o $msi
     if ($LASTEXITCODE) { throw 'MSI build failed.' }

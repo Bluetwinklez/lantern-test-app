@@ -7,7 +7,7 @@ unsafe extern "system" {
 }
 
 fn main() {
-    let title = concat!("Craft Hub Test App ", env!("CARGO_PKG_VERSION"));
+    let title = concat!("Lantern Test App ", env!("CARGO_PKG_VERSION"));
     #[cfg(windows)]
     {
         let text: Vec<u16> = title.encode_utf16().chain([0]).collect();

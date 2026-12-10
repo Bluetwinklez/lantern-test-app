@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "craft-hub-test-app"
+name = "lantern-test-app"
 version = "0.1.0"
